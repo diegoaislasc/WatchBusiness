@@ -1,0 +1,38 @@
+---
+description: This log contains previously encountered errors and their proven solutions, ensuring the AI agent does not hallucinate the same wrong fixes multiple times.
+globs: *
+---
+
+# 🛠️bleshooting Log & Error Knowledge Base
+
+Antes de deducir una solución para un error de Typescript, NPM, o de UI, **revisa esta tabla**. Es posible que este error ya se haya presentado en la arquitectura de Next.js de este repositorio.
+
+---
+
+### BUG 001: Error ENOENT al ejecutar el proyecto de Next.js
+**Síntoma:** Al escribir `npm run dev` en terminal, arroja `Could not read package.json: Error: ENOENT: no such file or directory`.
+**Causa:** El monorepo contiene dos capetas hijas: `web` y `studio`. El root no es el entorno de Next.
+**Solución Exitosa:** `cd web && npm run dev` o asegurar que todos los comandos que modifiquen el package de next se ejecuten pasándole el contexto `/web`.
+
+---
+
+### BUG 002: Parsing ecmascript source code failed (Unexpected Unicode Escape) en `reactbits/ASCIIText`
+**Síntoma:** NextJS/Turbopack crashea durante compilación, apuntando a un String con caracteres extraños: `this.charset = charset ?? ' .\\'\`^",:;Il!i...';` o a los bloques de CSS embebidos `<style>{\`...\`}</style>`.
+**Causa:** Durante la automatización o el copy/paste desde LLMs hacia archivos `tsx`, los backticks (`\``) se terminan escapando incorrectamente con una doble barra inclinada invertida, rompiendo la función Tagged Template Literal del parser Typescript (TS1127, TS1109).
+**Solución Exitosa:** 
+- Evitar usar comillas simples con dobles escapes para charsets: Usa `this.charset = " .'\`^\",:;..."` (Comillas dobles).
+- Purgar cualquier barra invertida que preceda a signos de interpolación: En lugar de `\`\${this.fontSize}\``, siempre escribe directamente `${this.fontSize}`.
+
+---
+
+### BUG 003: Typescript Mismatch entre Mock Arrays y Sanity Schema en Portfolio
+**Síntoma:** `error TS2352: Conversion of type '...[]' to type 'VideoProject[]' may be a mistake.` Particularmente por `thumbnailUrl: null`.
+**Causa:** La interface `VideoProject` de Next.js declara `thumbnailUrl?: string` (lo cual compila internamente a `string | undefined`). Javascript permite `null`, pero el TypeScript compiler restringe strict mode. 
+**Solución Exitosa:** Retirar explícitamente el key `thumbnailUrl: null` de los objetos estáticos mock, permitiendo que asuma `undefined`. Agregar el retorno tipado `Promise<VideoProject[]>` a la función asíncrona de extracción de datos para que `.map()` infiera el tipo correcto de los hijos.
+
+---
+
+### BUG 004: GradientText.tsx o GlitchText rompiendo alinhacion Grid
+**Síntoma:** El texto queda centrado y altera el layout colapsable en Flex grids.
+**Causa:** El boilerplate de `GradientText` viene usualmente con una clase forzada de Tailwind `mx-auto justify-center`.
+**Solución Exitosa:** Eliminar todo posicionamiento predeterminado del interior del componente para que el `div` padre se apodere del Flexbox o de la alineación Grid (`text-left`, `flex-start`).

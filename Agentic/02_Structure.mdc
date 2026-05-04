@@ -1,0 +1,59 @@
+---
+description: This document tracks the modular structure of the repository. Before making sweeping changes to directories mapping out imports, consult this tree.
+globs: *
+---
+
+# 📂 Monorepo Topology & Domain Rules
+
+**Version:** 1.0.0
+**Project:** Portfolio Charles Monorepo
+
+Este esquema refleja la estructura modular actual de nuestro código. Está estrictamente divido en tres dominios clave: `Backend (Sanity)`, `Frontend (Web Next.js)`, y `Agentic System (Rules)`.
+
+---
+
+## Árbol de Directorios
+
+```text
+/Users/diegoandre/Projects/Charles/
+ ┣━ 📂 studio                 [DOMAIN: SANITY HEADLESS CMS]
+ ┃   ┣━ 📂 schemas            # Definiciones de Tipos y Campos (ex. video.ts, project.ts)
+ ┃   ┗━ 📜 sanity.config.ts   # Configuración de los plugins de estudio visual
+ ┃
+ ┣━ 📂 web                    [DOMAIN: NEXT.JS FRONTEND] (root dir para 'npm run dev')
+ ┃   ┣━ 📂 public             # Assets estáticos y pre-renders
+ ┃   ┣━ 📂 src
+ ┃   ┃   ┣━ 📂 app            # 📍 App Router Pages
+ ┃   ┃   ┃   ┣━ 📜 page.tsx           # Home (DigitalSketchbook)
+ ┃   ┃   ┃   ┣━ 📜 layout.tsx         # Metadatos + Navbar persistente
+ ┃   ┃   ┃   ┣━ 📜 globals.css        # ✨ Design System y Tailwind Colors
+ ┃   ┃   ┃   ┣━ 📂 portfolio
+ ┃   ┃   ┃   ┃   ┗━ 📜 page.tsx       # Asymmetric Grid de videos/proyectos
+ ┃   ┃   ┃   ┗━ 📂 atelier            # [PRÓXIMO] Setup para Drops/Ropa
+ ┃   ┃   ┃
+ ┃   ┃   ┣━ 📂 components     # 🧩 Modular UI Components
+ ┃   ┃   ┃   ┣━ 📜 DigitalSketchbook.tsx
+ ┃   ┃   ┃   ┣━ 📜 GlitchText.tsx
+ ┃   ┃   ┃   ┣━ 📜 FloatingNav.tsx
+ ┃   ┃   ┃   ┗━ 📂 reactbits          # Ecosistema WebGL / Animations external
+ ┃   ┃   ┃       ┣━ 📜 ASCIIText.tsx
+ ┃   ┃   ┃       ┣━ 📜 GradientText.tsx
+ ┃   ┃   ┃       ┗━ 📜 Noise / Cubes / Dither ...
+ ┃   ┃   ┃
+ ┃   ┃   ┗━ 📂 sanity         # Data fetching utilities y queries
+ ┃   ┃
+ ┃   ┣━ 📜 tailwind.config.ts  # PostCSS Tailwind config
+ ┃   ┗━ 📜 package.json        
+ ┃
+ ┗━ 📂 Pros/Agentic           [DOMAIN: AI GOVERNANCE]
+     ┣━ 📜 PromptEngineering.mdc
+     ┣━ 📜 VibeCodingExpert.md
+     ┣━ 📜 00_ProjectMemory.mdc
+     ┣━ 📜 01_TroubleshootingLog.mdc
+     ┗━ 📜 02_Structure.mdc      <-- (Tú estás aquí)
+```
+
+## Reglas de Inserción
+1. **ReactBits:** Todo recurso importado de frameworks complejos de animación o shaders debe encapsularse en `/web/src/components/reactbits`. **Nunca** en componentes genéricos del path raíz `/components/`.
+2. **Next.js:** Las rutas se generan siempre en carpetas con un index `page.tsx` dentro de `app/`.
+3. **Data:** Nada de variables `let data = []` quemadas en la UI final. Utiliza hooks en la capa de datos `/src/sanity/` o haz fetch nativo dentro del RSC (React Server Components).

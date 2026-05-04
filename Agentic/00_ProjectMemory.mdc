@@ -1,0 +1,39 @@
+---
+description: This document tracks the active state of the project, including technology stack choices, visual identity tokens, and the chronological roadmap of completed vs upcoming features.
+globs: *
+---
+
+# 🧠 Project Memory Bank: Charles Portfolio
+
+Este documento es la fuente de verdad (*Source of Truth*) del estado actual del repositorio. Cada vez que tomes un contexto nuevo, asume que estas reglas están en vigor.
+
+## 1. 🏗️ Core Technology Stack
+- **Frontend Framework:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS v4 + variables CSS personalizadas
+- **CMS Backend:** Sanity Studio (Schema Driven)
+- **Animaciones & 3D:** Framer Motion, GSAP, `@react-three/fiber` (Three.js)
+
+## 2. 🎨 Identidad Visual y Diseño (Branding)
+*Nota: Abandonamos la versión antigua "brutalista-naranja".*
+El diseño actual debe gritar **"Premium Art Direction & Vibe"**. No utilices el color naranja bajo ninguna circunstancia.
+
+### Color Tokens Estandarizados (globals.css):
+- **Accent:** Morado Eléctrico `#610bb3`
+- **Backgrounds/Cards:** Gris Oxford `#2b303a`
+- **Dark Mode Deep BG:** `#0d0d0d`
+- **Light Mode BG:** `#f4f4f0`
+
+### Tipografía y Patrones:
+- Los títulos impactantes ("MADE BY CHARLES", "PORTFOLIO") aprovechan integraciones de **ReactBits** (`ASCIIText`, `GradientText`, `MetallicPaint`, `Dither`).
+- Siempre se usa *Noise* o grillas sutiles en los fondos para agregar carga táctil.
+
+## 3. 🗺️ Roadmap y Estados (Milestones)
+- [x] **Fase 1 (Completada):** Traspaso inicial a Next.js y Setup Sanity.
+- [x] **Fase 2 (Completada):** Refactorización visual. Integración de componentes interactivos 3D y reemplazo de GlitchText por shaders de mejor accesibilidad.
+- [x] **Fase 3 (Completada):** Hidratación de Portfolio Grid con clientes comerciales reales (Nostalgia, Casa Fortuna, STEPHN).
+- [ ] **Fase 4 (Pendiente - Próximo Step):** **"The Atelier"**. Creación de las interfaces para drops o e-commerce de ropa integrando el setup *Stitch CLI*.
+
+## 4. 🤖 AI Governance & Vibe Coding
+- Siempre aplica el patrón "Plan Before You Code".
+- No sobrescribas componentes con `use client` a menos que mantengas la compatibilidad.
+- Todos los commits/proyectos corren bajo `diegoandre` local environment.

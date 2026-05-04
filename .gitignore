@@ -1,0 +1,10 @@
+.DS_Store
+.vscode/
+.specstory/
+*.mp4
+__pycache__/
+*.pyc
+.env
+node_modules/
+dist/
+build/

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawn | Protagonist Horology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&family=Poiret+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #050505;
+            --color-gold: #D4AF37;
+        }
+        
+        body {
+            background-color: var(--color-bg);
+            color: #ffffff;
+            font-family: 'Didact Gothic', sans-serif;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .font-heading { 
+            font-family: 'Poiret One', cursive; 
+        }
+
+        body.grain-bg {
+            background-image: url("https://upload.wikimedia.org/wikipedia/commons/7/76/1k_ext_pnt_grain.jpg");
+            background-attachment: fixed;
+            background-color: var(--color-bg);
+            background-blend-mode: screen;
+        }
+
+        .snap-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .snap-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .snap-section {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .img-reveal {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .img-reveal.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="grain-bg selection:bg-[#D4AF37] selection:text-[#050505]">
+
+    <nav class="fixed top-0 left-0 w-full z-50 px-8 py-6 flex justify-between items-center pointer-events-none">
+        <div class="text-2xl font-heading tracking-[0.4em] text-[#D4AF37]">DAWN</div>
+        <button class="text-[10px] uppercase tracking-widest border border-white/20 px-6 py-2 rounded-full text-white pointer-events-auto hover:bg-[#D4AF37] hover:text-black transition-all">
+            Join the Script
+        </button>
+    </nav>
+
+    <main class="snap-container" id="main-scroll">
+        
+        <!-- Hero -->
+        <section class="snap-section px-4">
+            <div class="text-center fade-in max-w-4xl mx-auto">
+                <p class="text-[#D4AF37] text-xs uppercase tracking-[0.8em] mb-6">Protagonist Horology</p>
+                <h1 class="text-6xl md:text-[8vw] font-heading uppercase leading-none tracking-tighter mb-8">REFLECT THE<br>AURA</h1>
+                <p class="text-sm md:text-base opacity-60 font-sans max-w-md mx-auto mb-16 leading-relaxed">You already share the attitude. Now wear the exact timepiece that mirrors your inner protagonist.</p>
+                <p class="text-[10px] opacity-40 tracking-[0.5em] uppercase animate-pulse">Scroll Down</p>
+            </div>
+        </section>
+
+        <!-- 1. The Wolf of Wall Street -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center overflow-hidden">
+                    <img src="assets/images/characters/01-wolf-of-wall-street.jpg" alt="Jordan Belfort" class="w-full h-full object-cover">
+                </div>
+                <div class="fade-in md:pl-12">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">The Wolf of Wall Street (2013)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">JORDAN<br>BELFORT</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">Tag Heuer Professional 1000</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Goodfellas -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="fade-in md:pr-12 order-2 md:order-1 md:text-right">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">Goodfellas (1990)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">HENRY<br>HILL</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">Rolex Day-Date Oro Amarillo</p>
+                </div>
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center order-1 md:order-2 overflow-hidden">
+                    <img src="assets/images/characters/02-goodfellas.jpg" alt="Henry Hill" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. American Gangster -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center overflow-hidden">
+                    <img src="assets/images/characters/03-american-gangster.jpg" alt="Frank Lucas" class="w-full h-full object-cover">
+                </div>
+                <div class="fade-in md:pl-12">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">American Gangster (2007)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">FRANK<br>LUCAS</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">JLC Reverso Duo Day Night</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Glass Onion -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="fade-in md:pr-12 order-2 md:order-1 md:text-right">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">Glass Onion (2022)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">BENOIT<br>BLANC</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">Omega Seamaster 1948</p>
+                </div>
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center order-1 md:order-2 overflow-hidden">
+                    <img src="assets/images/characters/04-glass-union.jpg" alt="Benoit Blanc" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Le Mans -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center overflow-hidden">
+                    <img src="assets/images/characters/05-le-mans.jpg" alt="Michael Delaney" class="w-full h-full object-cover">
+                </div>
+                <div class="fade-in md:pl-12">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">Le Mans (1971)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">MICHAEL<br>DELANEY</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">Heuer Monaco Ref. 1133B</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Top Gun -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="fade-in md:pr-12 order-2 md:order-1 md:text-right">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">Top Gun (1986)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">PETE<br>MITCHELL</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">Porsche Design Chronograph</p>
+                </div>
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center order-1 md:order-2 overflow-hidden">
+                    <img src="assets/images/characters/06-top-gun.jpg" alt="Pete Mitchell" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Scarface -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center overflow-hidden">
+                    <img src="assets/images/characters/07-scarface.jpg" alt="Tony Montana" class="w-full h-full object-cover">
+                </div>
+                <div class="fade-in md:pl-12">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">Scarface (1983)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">TONY<br>MONTANA</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">Omega "La Magique"</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Uncut Gems -->
+        <section class="snap-section px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <div class="fade-in md:pr-12 order-2 md:order-1 md:text-right">
+                    <span class="text-[#D4AF37] text-[10px] uppercase tracking-[0.5em] block mb-4">Uncut Gems (2019)</span>
+                    <h2 class="text-6xl md:text-[6vw] font-heading leading-none mb-4 uppercase">HOWARD<br>RATNER</h2>
+                    <p class="text-xl md:text-2xl opacity-60 mb-8 font-sans">Iced-out Red Dial Rolex Day-Date</p>
+                </div>
+                <div class="aspect-[4/5] bg-black gold-border relative img-reveal flex items-center justify-center order-1 md:order-2 overflow-hidden">
+                    <img src="assets/images/characters/08-uncot-gems.jpg" alt="Howard Ratner" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Final -->
+        <section class="snap-section flex-col text-center px-4">
+            <h2 class="text-[12vw] font-heading leading-none mb-4 text-[#D4AF37]">YOUR SCRIPT</h2>
+            <p class="text-xl opacity-50 mb-12 font-sans tracking-widest uppercase text-[10px]">Find the piece that defines you.</p>
+            <button class="border border-[#D4AF37] text-[#D4AF37] px-12 py-5 rounded-full font-bold uppercase tracking-[0.3em] text-xs hover:bg-[#D4AF37] hover:text-black transition-all">
+                Contact Concierge
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: document.getElementById('main-scroll'),
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in, .img-reveal').forEach(el => {
+                observer.observe(el);
+            });
+            
+            setTimeout(() => {
+                document.querySelectorAll('.snap-section:first-child .fade-in').forEach(el => el.classList.add('visible'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>
